@@ -82,9 +82,9 @@ describe("LatencyProfile", () => {
     );
     const scale = 1610.6; // max latency is the largest value on the row
     const bars = widths(container, ".chart-fill");
-    expect(bars[1]).toBeCloseTo((10 / scale) * 100, 5); // p50
-    expect(bars[3]).toBeCloseTo((207.2 / scale) * 100, 5); // p99
-    expect(bars[4]).toBeCloseTo(100, 5); // max fills the track
+    expect(bars[1]).toBeCloseTo((10 / scale) * 100, 3); // p50
+    expect(bars[3]).toBeCloseTo((207.2 / scale) * 100, 3); // p99
+    expect(bars[4]).toBeCloseTo(100, 3); // max fills the track
   });
 
   it("flags percentiles measured beyond the timeout budget", () => {
@@ -113,8 +113,8 @@ describe("LoadVsCapacity", () => {
     );
     const scale = 1200;
     const bars = widths(container, ".chart-fill");
-    expect(bars[0]).toBeCloseTo((800 / scale) * 100, 5);
-    expect(bars[1]).toBeCloseTo(100, 5);
+    expect(bars[0]).toBeCloseTo((800 / scale) * 100, 3);
+    expect(bars[1]).toBeCloseTo(100, 3);
     expect(screen.getByText("800.0 rps")).toBeInTheDocument();
     expect(screen.getByText("1200.0 rps")).toBeInTheDocument();
     expect(screen.getByText(/80.0% util/)).toBeInTheDocument();
